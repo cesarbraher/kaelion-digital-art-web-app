@@ -265,6 +265,142 @@ app.post('/api/publish', upload.single('media'), async (req, res) => {
   }
 });
 
+/* ==========================================================================
+   Pasarelas de Pago: Stripe Checkout & Mercado Pago Checkout Pro
+   ========================================================================== */
+const SERVICES_CATALOG = {
+  flyers: {
+    id: 'flyers',
+    title: 'Diseño Gráfico de Flyers — KAELION Digital Art',
+    description: 'Propuesta inicial en 3 días, ajustes y entrega en PNG, JPG y editables (PDF, PSD, AI).',
+    priceMxn: 360,
+    mpFallbackUrl: 'https://mpago.la/1hZGYGx'
+  },
+  logotipos: {
+    id: 'logotipos',
+    title: 'Diseño Original de Logotipos — KAELION Digital Art',
+    description: 'Geometría áurea, Fibonacci, entrega en 4 días hábiles y pack vectorial (PNG, JPG, PDF, PSD, AI, SVG).',
+    priceMxn: 700,
+    mpFallbackUrl: 'https://mpago.la/2KFCWQS'
+  },
+  web: {
+    id: 'web',
+    title: 'Diseño de Página Web (Landing Page) — KAELION Digital Art',
+    description: 'Incluye dominio .com y hosting por 1 año, 2 rondas de ajustes y entrega de repositorio editable.',
+    priceMxn: 1850,
+    mpFallbackUrl: 'https://mpago.la/1SLUq37'
+  }
+};
+
+app.get('/api/payments/status', (_req, res) => {
+  res.json({
+    ok: true,
+    stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY),
+    mercadoPagoConfigured: Boolean(process.env.MP_ACCESS_TOKEN)
+  });
+});
+
+/**
+ * Crear sesión de Stripe Checkout
+ */
+app.post('/api/payments/stripe', async (req, res) => {
+  try {
+    const service = SERVICES_CATALOG[req.body.serviceId];
+    if (!service) return res.status(400).json({ ok: false, error: 'Servicio no válido' });
+
+    const secretKey = process.env.STRIPE_SECRET_KEY;
+    if (!secretKey) {
+      return res.status(400).json({
+        ok: false,
+        error: 'STRIPE_SECRET_KEY no configurada en el servidor.'
+      });
+    }
+
+    const Stripe = require('stripe');
+    const stripe = new Stripe(secretKey);
+    const siteUrl = req.body.returnUrl || process.env.SITE_URL || 'http://localhost:8080';
+
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      line_items: [
+        {
+          price_data: {
+            currency: 'mxn',
+            product_data: {
+              name: service.title,
+              description: service.description
+            },
+            unit_amount: service.priceMxn * 100
+          },
+          quantity: 1
+        }
+      ],
+      success_url: `${siteUrl}?pago=exito&pasarela=stripe&servicio=${service.id}#servicios`,
+      cancel_url: `${siteUrl}?pago=cancelado&pasarela=stripe&servicio=${service.id}#servicios`,
+      locale: 'es'
+    });
+
+    res.json({ ok: true, url: session.url, id: session.id });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+/**
+ * Crear preferencia de Mercado Pago Checkout Pro (con respaldo a links oficiales mpago.la)
+ */
+app.post('/api/payments/mercadopago', async (req, res) => {
+  try {
+    const service = SERVICES_CATALOG[req.body.serviceId];
+    if (!service) return res.status(400).json({ ok: false, error: 'Servicio no válido' });
+
+    const mpToken = process.env.MP_ACCESS_TOKEN;
+    if (!mpToken) {
+      return res.json({ ok: true, url: service.mpFallbackUrl, mode: 'link_oficial' });
+    }
+
+    const siteUrl = req.body.returnUrl || process.env.SITE_URL || 'http://localhost:8080';
+    const mpRes = await fetch('https://api.mercadopago.com/checkout/preferences', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${mpToken}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        items: [
+          {
+            id: service.id,
+            title: service.title,
+            description: service.description,
+            quantity: 1,
+            currency_id: 'MXN',
+            unit_price: service.priceMxn
+          }
+        ],
+        payment_methods: {
+          installments: 3
+        },
+        back_urls: {
+          success: `${siteUrl}?pago=exito&pasarela=mercadopago&servicio=${service.id}#servicios`,
+          failure: `${siteUrl}?pago=error&pasarela=mercadopago&servicio=${service.id}#servicios`,
+          pending: `${siteUrl}?pago=pendiente&pasarela=mercadopago&servicio=${service.id}#servicios`
+        },
+        auto_return: 'approved'
+      })
+    });
+
+    const data = await mpRes.json();
+    if (!mpRes.ok || !data.init_point) {
+      return res.json({ ok: true, url: service.mpFallbackUrl, mode: 'link_oficial_fallback' });
+    }
+
+    res.json({ ok: true, url: data.init_point, id: data.id, mode: 'checkout_pro' });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 app.listen(PORT, () => {
-  console.log(`KAELION Social Publisher escuchando en http://localhost:${PORT}`);
+  console.log(`KAELION Social & Payment Server escuchando en http://localhost:${PORT}`);
 });

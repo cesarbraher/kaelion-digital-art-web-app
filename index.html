@@ -199,6 +199,8 @@
           <p class="lead">Contrata en línea de forma segura con hasta 3 meses sin intereses vía Mercado Pago o PayPal desde cualquier país.</p>
         </div>
 
+        <div id="payment-status-banner" class="guarantee-banner" style="display: none; margin-bottom: 28px; margin-top: 0; border-color: var(--carmin);"></div>
+
         <div class="services-grid">
           <!-- Servicio 1: Flyers -->
           <article class="service-card" id="service-flyers">
@@ -234,9 +236,12 @@
             </ul>
 
             <div class="service-card__actions">
-              <a href="https://mpago.la/1hZGYGx" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-flyer-btn">
-                Contratar Flyer ($360 MXN)
-              </a>
+              <button type="button" class="btn btn--primary btn--full" data-pay-gateway="mercadopago" data-service="flyers" id="buy-flyer-mp-btn">
+                Pagar con Mercado Pago ($360)
+              </button>
+              <button type="button" class="btn btn--secondary btn--full" data-pay-gateway="stripe" data-service="flyers" id="buy-flyer-stripe-btn">
+                Pagar con Stripe (Tarjeta / Apple Pay)
+              </button>
               <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20el%20servicio%20de%20Dise%C3%B1o%20Gr%C3%A1fico%20de%20Flyers." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
                 Asesoría por WhatsApp
               </a>
@@ -277,9 +282,12 @@
             </ul>
 
             <div class="service-card__actions">
-              <a href="https://mpago.la/2KFCWQS" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-logo-btn">
-                Contratar Logotipo ($700 MXN)
-              </a>
+              <button type="button" class="btn btn--primary btn--full" data-pay-gateway="mercadopago" data-service="logotipos" id="buy-logo-mp-btn">
+                Pagar con Mercado Pago ($700)
+              </button>
+              <button type="button" class="btn btn--secondary btn--full" data-pay-gateway="stripe" data-service="logotipos" id="buy-logo-stripe-btn">
+                Pagar con Stripe (Tarjeta / Apple Pay)
+              </button>
               <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20el%20servicio%20de%20Dise%C3%B1o%20Original%20de%20Logotipos." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
                 Asesoría por WhatsApp
               </a>
@@ -321,9 +329,12 @@
             </ul>
 
             <div class="service-card__actions">
-              <a href="https://mpago.la/1SLUq37" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-web-btn">
-                Contratar Sitio Web ($1,850 MXN)
-              </a>
+              <button type="button" class="btn btn--primary btn--full" data-pay-gateway="mercadopago" data-service="web" id="buy-web-mp-btn">
+                Pagar con Mercado Pago ($1,850)
+              </button>
+              <button type="button" class="btn btn--secondary btn--full" data-pay-gateway="stripe" data-service="web" id="buy-web-stripe-btn">
+                Pagar con Stripe (Tarjeta / Apple Pay)
+              </button>
               <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20contratar%20el%20Dise%C3%B1o%20de%20P%C3%A1gina%20Web%20(Landing%20Page)." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
                 Asesoría por WhatsApp
               </a>
@@ -334,10 +345,10 @@
         <div class="guarantee-banner">
           <div class="guarantee-banner__info">
             <svg class="guarantee-banner__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <p><strong>Garantía de Compra Protegida:</strong> Tu pago permanece retenido hasta por 3 días en Mercado Pago o PayPal como garantía de reembolso íntegro en caso de disputa.</p>
+            <p><strong>Pagos Seguros con Mercado Pago y Stripe:</strong> Aceptamos tarjetas de crédito/débito nacionales e internacionales (Visa, Mastercard, Amex), Apple Pay, Google Pay y hasta 3 meses sin intereses con garantía de protección al comprador.</p>
           </div>
-          <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Estoy%20fuera%20de%20M%C3%A9xico%20y%20me%20gustar%C3%ADa%20solicitar%20el%20enlace%20de%20PayPal." target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
-            ¿Fuera de México? Pagar con PayPal
+          <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Necesito%20ayuda%20con%20mi%20pago%20en%20l%C3%ADnea." target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            Soporte de Pagos
           </a>
         </div>
       </div>
@@ -621,6 +632,7 @@
       <div class="hub-tabs" role="tablist">
         <button type="button" class="filter-btn is-active" data-hub-tab="composer">Publicar Contenido</button>
         <button type="button" class="filter-btn" data-hub-tab="connections">Conexiones y APIs (5 Redes)</button>
+        <button type="button" class="filter-btn" data-hub-tab="payments">Pagos (Stripe &amp; Mercado Pago)</button>
         <button type="button" class="filter-btn" data-hub-tab="history">Historial de Publicaciones</button>
       </div>
 
@@ -830,6 +842,44 @@
           </div>
           <div class="history-list" id="publish-history-list">
             <p style="color: var(--ceniza-muted); font-size: 0.92rem;">Aún no hay publicaciones registradas en esta sesión.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Pagos (Stripe & Mercado Pago) -->
+      <div class="hub-tab-panel" id="hub-panel-payments">
+        <div class="api-grid">
+          <div class="hub-card">
+            <h3>Servidor de Pagos (Backend Node.js)</h3>
+            <p style="font-size: 0.88rem; color: var(--ceniza-muted); margin-bottom: 16px;">
+              Conecta la URL base de tu servidor <code>server/index.js</code> para generar sesiones dinámicas de <strong>Stripe Checkout</strong> y <strong>Mercado Pago Checkout Pro</strong>.
+            </p>
+            <div class="form-group">
+              <label for="pay-server-url" class="form-label">URL Base del Servidor (ej. https://api.kaelion.art)</label>
+              <input type="url" id="pay-server-url" class="form-control" placeholder="http://localhost:3001" />
+            </div>
+            <p style="font-size: 0.82rem; color: var(--ceniza-muted);">
+              Si aún no despliegas el servidor, puedes pegar abajo tus <strong>Stripe Payment Links</strong> directos y el sitio usará los enlaces oficiales de Mercado Pago (<code>mpago.la</code>).
+            </p>
+          </div>
+
+          <div class="hub-card">
+            <h3>Enlaces Directos (Modo Sin Servidor)</h3>
+            <div class="form-group">
+              <label for="pay-stripe-flyers" class="form-label">Stripe Payment Link — Flyers ($360 MXN)</label>
+              <input type="url" id="pay-stripe-flyers" class="form-control" placeholder="https://buy.stripe.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="pay-stripe-logos" class="form-label">Stripe Payment Link — Logotipos ($700 MXN)</label>
+              <input type="url" id="pay-stripe-logos" class="form-control" placeholder="https://buy.stripe.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="pay-stripe-web" class="form-label">Stripe Payment Link — Landing Page ($1,850 MXN)</label>
+              <input type="url" id="pay-stripe-web" class="form-control" placeholder="https://buy.stripe.com/..." />
+            </div>
+            <button type="button" class="btn btn--primary btn--full" id="save-payments-btn">
+              Guardar Configuración de Pagos
+            </button>
           </div>
         </div>
       </div>

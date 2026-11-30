@@ -375,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hubPanels = {
     composer: document.getElementById('hub-panel-composer'),
     connections: document.getElementById('hub-panel-connections'),
+    payments: document.getElementById('hub-panel-payments'),
     history: document.getElementById('hub-panel-history')
   };
 
@@ -694,6 +695,160 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 30)));
       renderHistory();
     });
+  }
+
+  /* ========================================================================
+     Pasarelas de Pago: Stripe & Mercado Pago
+     ======================================================================== */
+  const PAYMENTS_KEY = 'kaelion_payments_config';
+  const OFFICIAL_MP_LINKS = {
+    flyers: 'https://mpago.la/1hZGYGx',
+    logotipos: 'https://mpago.la/2KFCWQS',
+    web: 'https://mpago.la/1SLUq37'
+  };
+  const SERVICE_LABELS = {
+    flyers: 'Diseño Gráfico de Flyers ($360 MXN)',
+    logotipos: 'Diseño Original de Logotipos ($700 MXN)',
+    web: 'Diseño de Página Web / Landing Page ($1,850 MXN)'
+  };
+
+  function getPaymentsConfig() {
+    try {
+      return JSON.parse(localStorage.getItem(PAYMENTS_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function loadPaymentsConfig() {
+    const cfg = getPaymentsConfig();
+    const map = {
+      'pay-server-url': cfg.serverUrl || '',
+      'pay-stripe-flyers': cfg.stripeFlyers || '',
+      'pay-stripe-logos': cfg.stripeLogos || '',
+      'pay-stripe-web': cfg.stripeWeb || ''
+    };
+    Object.entries(map).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+  }
+
+  loadPaymentsConfig();
+
+  const savePaymentsBtn = document.getElementById('save-payments-btn');
+  if (savePaymentsBtn) {
+    savePaymentsBtn.addEventListener('click', () => {
+      const cfg = {
+        serverUrl: (document.getElementById('pay-server-url')?.value || '').trim().replace(/\/+$/, ''),
+        stripeFlyers: (document.getElementById('pay-stripe-flyers')?.value || '').trim(),
+        stripeLogos: (document.getElementById('pay-stripe-logos')?.value || '').trim(),
+        stripeWeb: (document.getElementById('pay-stripe-web')?.value || '').trim()
+      };
+      localStorage.setItem(PAYMENTS_KEY, JSON.stringify(cfg));
+      alert('Configuración de pagos (Stripe & Mercado Pago) guardada.');
+    });
+  }
+
+  // Manejo de botones de pago en las tarjetas de servicio
+  document.querySelectorAll('[data-pay-gateway]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const gateway = btn.dataset.payGateway;
+      const serviceId = btn.dataset.service;
+      const cfg = getPaymentsConfig();
+      const originalText = btn.textContent;
+
+      if (gateway === 'mercadopago') {
+        if (cfg.serverUrl) {
+          try {
+            btn.disabled = true;
+            btn.textContent = 'Conectando con Mercado Pago...';
+            const res = await fetch(`${cfg.serverUrl}/api/payments/mercadopago`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ serviceId, returnUrl: window.location.origin + window.location.pathname })
+            });
+            const data = await res.json();
+            if (data && data.url) {
+              window.open(data.url, '_blank', 'noopener,noreferrer');
+              return;
+            }
+          } catch {
+            // Respaldo automático al enlace oficial
+          } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        }
+        window.open(OFFICIAL_MP_LINKS[serviceId], '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (gateway === 'stripe') {
+        if (cfg.serverUrl) {
+          try {
+            btn.disabled = true;
+            btn.textContent = 'Abriendo Stripe Checkout...';
+            const res = await fetch(`${cfg.serverUrl}/api/payments/stripe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ serviceId, returnUrl: window.location.origin + window.location.pathname })
+            });
+            const data = await res.json();
+            if (res.ok && data && data.url) {
+              window.location.href = data.url;
+              return;
+            }
+          } catch {
+            // Si falla el servidor, intenta enlace directo
+          } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        }
+
+        const directLinks = {
+          flyers: cfg.stripeFlyers,
+          logotipos: cfg.stripeLogos,
+          web: cfg.stripeWeb
+        };
+        if (directLinks[serviceId]) {
+          window.open(directLinks[serviceId], '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        const msg = encodeURIComponent(
+          `¡Saludos! Me gustaría pagar con Stripe (tarjeta internacional) el servicio: ${SERVICE_LABELS[serviceId] || serviceId}.`
+        );
+        window.open(`https://wa.me/525664213308?text=${msg}`, '_blank', 'noopener,noreferrer');
+      }
+    });
+  });
+
+  // Mostrar confirmación si regresa de Stripe o Mercado Pago
+  const params = new URLSearchParams(window.location.search);
+  const pagoStatus = params.get('pago');
+  const pasarela = params.get('pasarela');
+  const servicio = params.get('servicio');
+  const statusBanner = document.getElementById('payment-status-banner');
+  if (pagoStatus && statusBanner) {
+    statusBanner.style.display = 'flex';
+    const gatewayLabel = pasarela === 'stripe' ? 'Stripe' : 'Mercado Pago';
+    if (pagoStatus === 'exito') {
+      statusBanner.innerHTML = `
+        <div class="guarantee-banner__info">
+          <p><strong>¡Pago confirmado vía ${gatewayLabel}!</strong> Gracias por contratar <em>${SERVICE_LABELS[servicio] || 'tu servicio'}</em>. Envíanos tu comprobante por WhatsApp para iniciar de inmediato.</p>
+        </div>
+        <a href="https://wa.me/525664213308?text=${encodeURIComponent('¡Saludos! Acabo de realizar mi pago vía ' + gatewayLabel + ' para ' + (SERVICE_LABELS[servicio] || 'mi proyecto') + '.')}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Enviar Comprobante por WhatsApp</a>
+      `;
+    } else {
+      statusBanner.innerHTML = `
+        <div class="guarantee-banner__info">
+          <p><strong>Pago no completado (${gatewayLabel}):</strong> Si tuviste algún inconveniente con tu tarjeta o enlace, contáctanos por WhatsApp y te ayudamos al instante.</p>
+        </div>
+        <a href="https://wa.me/525664213308" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Ayuda por WhatsApp</a>
+      `;
+    }
   }
 });
 
