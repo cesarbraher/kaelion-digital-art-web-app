@@ -524,6 +524,10 @@
       <div class="footer__bottom">
         <span>© 2026 KAELION Digital Art · Todos los derechos reservados.</span>
         <span>Sitio oficial: <a href="https://kaelion.art" target="_blank" rel="noopener noreferrer">kaelion.art</a> · Valle de Santiago, Guanajuato, México.</span>
+        <button type="button" class="btn-footer-access" id="open-social-access" aria-label="Acceso al sistema de publicación en redes sociales">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Acceso Redes
+        </button>
       </div>
     </div>
   </footer>
@@ -562,6 +566,275 @@
       </div>
     </div>
   </div>
+
+  <!-- Modal de Login: Acceso Redes -->
+  <div class="modal" id="social-login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal__dialog login-dialog">
+      <div class="modal__header">
+        <div>
+          <h3 id="login-modal-title">Acceso Redes</h3>
+          <span class="logo-card__cat">Panel Privado · KAELION Digital Art</span>
+        </div>
+        <button type="button" class="modal__close" id="login-modal-close" aria-label="Cerrar acceso">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="login-body">
+        <div class="login-error" id="login-error">Usuario o contraseña incorrectos. Verifica tus credenciales.</div>
+        <form id="social-login-form">
+          <div class="form-group">
+            <label for="login-user" class="form-label">Usuario</label>
+            <input type="text" id="login-user" class="form-control" placeholder="Ingresa tu usuario" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="login-pass" class="form-label">Contraseña</label>
+            <input type="password" id="login-pass" class="form-control" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="login-submit-btn">
+            Ingresar al Centro de Redes
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centro de Publicación Multi-Red (Social Hub) -->
+  <section class="social-hub" id="social-hub" aria-label="Centro de Publicación Multi-Red">
+    <header class="social-hub__header">
+      <div class="social-hub__header-inner">
+        <div class="social-hub__title-group">
+          <img src="assets/brand/emblema.svg" alt="KAELION" width="34" height="34" />
+          <div>
+            <h2>Centro de Publicación Multi-Red</h2>
+            <span class="hub-badge" id="hub-connected-badge">0 / 5 redes conectadas</span>
+          </div>
+        </div>
+        <div class="social-hub__actions">
+          <button type="button" class="btn btn--secondary" id="hub-close-btn">Volver al Sitio</button>
+          <button type="button" class="btn btn--ghost" id="hub-logout-btn">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="social-hub__main">
+      <div class="hub-tabs" role="tablist">
+        <button type="button" class="filter-btn is-active" data-hub-tab="composer">Publicar Contenido</button>
+        <button type="button" class="filter-btn" data-hub-tab="connections">Conexiones y APIs (5 Redes)</button>
+        <button type="button" class="filter-btn" data-hub-tab="history">Historial de Publicaciones</button>
+      </div>
+
+      <!-- Tab 1: Compositor Multi-Red -->
+      <div class="hub-tab-panel is-active" id="hub-panel-composer">
+        <div class="composer-grid">
+          <div class="hub-card">
+            <h3>1. Selecciona las Redes Destino</h3>
+            <div class="network-selector" id="network-selector">
+              <label class="network-toggle is-checked">
+                <span>Facebook</span>
+                <input type="checkbox" name="target-network" value="facebook" checked />
+              </label>
+              <label class="network-toggle is-checked">
+                <span>Instagram</span>
+                <input type="checkbox" name="target-network" value="instagram" checked />
+              </label>
+              <label class="network-toggle is-checked">
+                <span>X (Twitter)</span>
+                <input type="checkbox" name="target-network" value="x" checked />
+              </label>
+              <label class="network-toggle is-checked">
+                <span>YouTube</span>
+                <input type="checkbox" name="target-network" value="youtube" checked />
+              </label>
+              <label class="network-toggle is-checked">
+                <span>TikTok</span>
+                <input type="checkbox" name="target-network" value="tiktok" checked />
+              </label>
+            </div>
+
+            <h3>2. Tipo de Publicación</h3>
+            <div class="media-type-bar">
+              <button type="button" class="filter-btn is-active" data-post-type="texto">Post / Texto</button>
+              <button type="button" class="filter-btn" data-post-type="imagen">Imagen + Texto</button>
+              <button type="button" class="filter-btn" data-post-type="video">Video / Reel / Short</button>
+            </div>
+
+            <form id="social-publish-form">
+              <div class="form-group">
+                <label for="post-title" class="form-label">Título (YouTube / Referencia)</label>
+                <input type="text" id="post-title" class="form-control" placeholder="Ej. Nuevo diseño de identidad para marca..." />
+              </div>
+
+              <div class="form-group">
+                <label for="post-text" class="form-label">Texto / Descripción del Post</label>
+                <textarea id="post-text" class="form-control" placeholder="Escribe el mensaje que se publicará en tus redes..." required></textarea>
+                <div class="char-counter" id="x-char-counter">
+                  <span>Límite recomendado para X: 280 caracteres</span>
+                  <span id="x-char-count">0 / 280</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="post-hashtags" class="form-label">Hashtags</label>
+                <input type="text" id="post-hashtags" class="form-control" value="#KaelionDigitalArt #DiseñoGrafico #IdentidadVisual #MarketingDigital" />
+              </div>
+
+              <div class="media-dropzone" id="media-dropzone">
+                <input type="file" id="post-media-file" accept="image/*,video/*" />
+                <p style="font-size: 0.9rem; color: var(--ceniza); margin-bottom: 10px;">
+                  Adjunta una <strong>imagen</strong> (PNG/JPG) o <strong>video</strong> (MP4/MOV) para publicar en tus redes.
+                </p>
+                <label for="post-media-file" class="btn btn--secondary" style="cursor: pointer;">
+                  Seleccionar Archivo Multimedia
+                </label>
+                <div class="media-preview-box" id="media-preview-box">
+                  <img id="media-preview-img" alt="Vista previa" style="display: none;" />
+                  <video id="media-preview-video" controls style="display: none;"></video>
+                  <button type="button" class="btn btn--ghost" id="clear-media-btn">Quitar archivo</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="publish-all-btn">
+                Publicar en Todas las Redes Seleccionadas
+              </button>
+            </form>
+          </div>
+
+          <div class="hub-card">
+            <h3>Vista Previa en Vivo</h3>
+            <div class="preview-card-stage">
+              <div class="preview-card-header">
+                <img src="assets/brand/emblema.svg" alt="KAELION" />
+                <div>
+                  <strong style="display: block; color: var(--ceniza-bright); font-size: 0.95rem;">KAELION - Digital Art</strong>
+                  <span style="font-size: 0.78rem; color: var(--ceniza-muted);" id="preview-targets">Facebook · Instagram · X · YouTube · TikTok</span>
+                </div>
+              </div>
+              <p class="preview-card-text" id="preview-text-content">Tu texto aparecerá aquí en tiempo real...</p>
+              <div id="preview-media-clone"></div>
+            </div>
+
+            <h3>Estado de Publicación</h3>
+            <p style="font-size: 0.86rem; color: var(--ceniza-muted);">
+              Al pulsar <strong>Publicar</strong>, el sistema enviará el contenido al Webhook/API configurado o preparará el paquete para cada red.
+            </p>
+            <div class="publish-results" id="publish-results"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Conexiones y APIs -->
+      <div class="hub-tab-panel" id="hub-panel-connections">
+        <div class="hub-card" style="margin-bottom: 24px;">
+          <h3>Puente de Publicación Simultánea (Webhook / Backend / Make / n8n)</h3>
+          <p style="font-size: 0.9rem; color: var(--ceniza-muted); margin-bottom: 16px;">
+            Para publicar simultáneamente en <strong>Facebook, Instagram, X, YouTube y TikTok</strong> desde un sitio web sin bloqueos CORS de navegador ni exponer llaves secretas, conecta aquí la URL de tu servidor puente o automatización (Make.com, n8n, Zapier o servidor Node.js).
+          </p>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="api-webhook-url" class="form-label">URL del Webhook / Endpoint de Publicación</label>
+              <input type="url" id="api-webhook-url" class="form-control" placeholder="https://hook.us1.make.com/... o https://api.kaelion.art/publish" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end;">
+              <button type="button" class="btn btn--primary btn--full" id="save-webhook-btn">Guardar Webhook</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="api-grid">
+          <div class="hub-card">
+            <h3>Facebook Page (Meta Graph API)</h3>
+            <p style="font-size: 0.84rem; color: var(--ceniza-muted); margin-bottom: 12px;">Página: facebook.com/kaeliondigitalart</p>
+            <div class="form-group">
+              <label for="cfg-fb-id" class="form-label">Page ID</label>
+              <input type="text" id="cfg-fb-id" class="form-control" placeholder="Ej. 10492837465..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-fb-token" class="form-label">Page Access Token</label>
+              <input type="password" id="cfg-fb-token" class="form-control" placeholder="EAAG..." />
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <h3>Instagram Business (Meta Graph API)</h3>
+            <p style="font-size: 0.84rem; color: var(--ceniza-muted); margin-bottom: 12px;">Perfil: instagram.com/kaelionart</p>
+            <div class="form-group">
+              <label for="cfg-ig-id" class="form-label">IG Business Account ID</label>
+              <input type="text" id="cfg-ig-id" class="form-control" placeholder="Ej. 1784140..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-ig-token" class="form-label">Access Token</label>
+              <input type="password" id="cfg-ig-token" class="form-control" placeholder="EAAG..." />
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <h3>X / Twitter (X API v2)</h3>
+            <p style="font-size: 0.84rem; color: var(--ceniza-muted); margin-bottom: 12px;">Perfil: x.com/kaleionart</p>
+            <div class="form-group">
+              <label for="cfg-x-key" class="form-label">API Key / Client ID</label>
+              <input type="text" id="cfg-x-key" class="form-control" placeholder="OAuth 2.0 Client ID o Consumer Key" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-x-token" class="form-label">Bearer / Access Token</label>
+              <input type="password" id="cfg-x-token" class="form-control" placeholder="Token de acceso" />
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <h3>YouTube (YouTube Data API v3)</h3>
+            <p style="font-size: 0.84rem; color: var(--ceniza-muted); margin-bottom: 12px;">Canal: youtube.com/@kaleionart</p>
+            <div class="form-group">
+              <label for="cfg-yt-channel" class="form-label">Channel ID</label>
+              <input type="text" id="cfg-yt-channel" class="form-control" placeholder="UC..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-yt-token" class="form-label">OAuth 2.0 Access Token</label>
+              <input type="password" id="cfg-yt-token" class="form-control" placeholder="ya29..." />
+            </div>
+          </div>
+
+          <div class="hub-card">
+            <h3>TikTok (Content Posting API)</h3>
+            <p style="font-size: 0.84rem; color: var(--ceniza-muted); margin-bottom: 12px;">Perfil: tiktok.com/@kaleionart</p>
+            <div class="form-group">
+              <label for="cfg-tt-key" class="form-label">Client Key</label>
+              <input type="text" id="cfg-tt-key" class="form-control" placeholder="aw..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-tt-token" class="form-label">Access Token</label>
+              <input type="password" id="cfg-tt-token" class="form-control" placeholder="act..." />
+            </div>
+          </div>
+
+          <div class="hub-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3>Guardar Credenciales</h3>
+              <p style="font-size: 0.88rem; color: var(--ceniza-muted); margin-bottom: 18px;">
+                Las credenciales se guardan localmente en tu navegador para pruebas o para enviarse junto al payload de tu servidor puente.
+              </p>
+            </div>
+            <button type="button" class="btn btn--primary btn--full" id="save-all-apis-btn">
+              Guardar Configuración de Redes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Historial -->
+      <div class="hub-tab-panel" id="hub-panel-history">
+        <div class="hub-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+            <h3 style="margin-bottom: 0;">Historial de Publicaciones</h3>
+            <button type="button" class="btn btn--ghost" id="clear-history-btn">Limpiar Historial</button>
+          </div>
+          <div class="history-list" id="publish-history-list">
+            <p style="color: var(--ceniza-muted); font-size: 0.92rem;">Aún no hay publicaciones registradas en esta sesión.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script src="app.js"></script>
 </body>
