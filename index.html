@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAELION - Digital Art | Diseño Gráfico, Logotipos y Páginas Web</title>
+  <meta name="description" content="KAELION Digital Art es una agencia creativa mexicana fundada por Cesar Braher. Diseño original de logotipos, flyers, identidad visual, producción audiovisual y páginas web a distancia." />
+  <meta name="keywords" content="KAELION Digital Art, Cesar Braher, diseño de logotipos, diseño web, landing page, flyers, identidad visual, agencia creativa México, Valle de Santiago" />
+  <meta name="author" content="KAELION Digital Art — Cesar Braher" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KAELION - Digital Art | Del dibujo y la retícula a la producción digital" />
+  <meta property="og:description" content="Agencia mexicana especializada en artes digitales, diseño gráfico, logotipos con geometría áurea y diseño web estratégico." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kaelion.art" />
+
+  <!-- Favicon oficial -->
+  <link rel="icon" type="image/svg+xml" href="assets/brand/emblema.svg" />
+
+  <!-- Tipografías Oficiales del Manual de Identidad: Source Serif 4 & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header / Navegación -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="KAELION Digital Art Inicio">
+        <img src="assets/brand/emblema.svg" alt="Emblema KAELION" class="brand__emblem" width="40" height="40" />
+        <span class="brand__text">
+          <span class="brand__name">KAELION</span>
+          <span class="brand__sub">Digital Art</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav__links">
+          <li><a href="#agencia" class="nav__link">Agencia</a></li>
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="#portafolio" class="nav__link">Portafolio</a></li>
+          <li><a href="#proceso" class="nav__link">Proceso</a></li>
+          <li><a href="#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+        <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20gustar%C3%ADa%20recibir%20asesor%C3%ADa%20para%20un%20proyecto%20con%20KAELION%20Digital%20Art." target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="nav-cta">
+          Cotizar Ahora
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="hero__motto">Del dibujo y la retícula a la producción digital.</span>
+          <h1 class="hero__title" id="hero-title">Identidad visual, diseño web y arte digital con precisión artesanal.</h1>
+          <p class="hero__desc">
+            Somos <strong>KAELION Digital Art</strong>, una agencia creativa mexicana fundada por <strong>Cesar Braher</strong>. Reunimos talento multidisciplinario a distancia para transformar marcas mediante geometría áurea, <em>Adobe Creative Suite</em> e Inteligencia Artificial como aliado estratégico.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#portafolio" class="btn btn--primary" id="hero-cta-portfolio">
+              Explorar Portafolio (28 Marcas)
+            </a>
+            <a href="#servicios" class="btn btn--secondary" id="hero-cta-services">
+              Ver Servicios y Precios
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div>
+              <span class="metric__value">+20 Años</span>
+              <span class="metric__label">Trayectoria en diseño y marketing</span>
+            </div>
+            <div>
+              <span class="metric__value">Hasta 3 MSI</span>
+              <span class="metric__label">Con Mercado Pago y PayPal</span>
+            </div>
+            <div>
+              <span class="metric__value">100% En Línea</span>
+              <span class="metric__label">Atención en México e internacional</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__seal-wrap" aria-label="Sello oficial KAELION Digital Art">
+          <img src="assets/brand/LOGO-NEGROS.png" alt="Logotipo oficial KAELION Digital Art" class="hero__seal" width="240" height="240" />
+          <div class="hero__seal-caption">
+            <strong>KAELION — Digital Art</strong>
+            <span>Dirección Creativa: Cesar Braher · Valle de Santiago, Gto.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sección 1: La Agencia -->
+    <section class="section section--carbon" id="agencia" aria-labelledby="agencia-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Nuestra Agencia</span>
+          <h2 id="agencia-title">Talento humano, geometría orgánica y tecnología híbrida.</h2>
+          <p class="lead">Un equipo multidisciplinario de artistas digitales reunidos en una misma agencia en línea para atender proyectos en todo México y el extranjero.</p>
+        </div>
+
+        <div class="agency-grid">
+          <div class="agency-story">
+            <p>
+              <strong>KAELION Digital Art</strong> es una agencia mexicana especializada en artes digitales, diseño gráfico, fotografía, producción audiovisual y diseño web. Fue fundada por su Director Creativo, <strong>Cesar Braher</strong> (Cesar Augusto Bravo Hernández), especialista en diseño gráfico, artes visuales, diseño web, música y audio con más de 20 años de trayectoria.
+            </p>
+            <p>
+              Tras fundar en 2018 su primera agencia publicitaria, <em>INEVISUAL</em>, en Valle de Santiago, Guanajuato, y dirigir proyectos de imagen institucional y comercial para marcas de alto impacto, Cesar Braher consolida en Kaelion una metodología híbrida: combinamos técnicas tradicionales de dibujo —compás, estilógrafos, retícula, sucesión de Fibonacci y proporción áurea— con <strong>Adobe Creative Suite</strong> y herramientas de <strong>Inteligencia Artificial</strong>.
+            </p>
+
+            <blockquote class="agency-quote">
+              <p>«Convertimos cada proceso creativo y de atención al cliente en una experiencia cercana, ordenada y memorable, entregando resultados de alta calidad en tiempos récord.»</p>
+              <cite>— Cesar Braher, Director Creativo de KAELION Digital Art</cite>
+            </blockquote>
+
+            <div class="recognitions" aria-label="Reconocimientos y distinciones">
+              <span class="recognition-tag">Distinción OX a las mejores Webs de habla hispana</span>
+              <span class="recognition-tag">1.er Lugar Diseño Gráfico "Marquesada"</span>
+              <span class="recognition-tag">Reconocimiento Club Rotario Internacional</span>
+            </div>
+          </div>
+
+          <div class="pillars-card">
+            <h3>¿Qué Ofrecemos?</h3>
+            <ul class="pillar-list">
+              <li class="pillar-item">
+                <span class="pillar-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <div>
+                  <strong>Identidad Gráfica y Visual</strong>
+                  <span>Creación y actualización de logotipos, imagotipos, isologos, isotipos y manuales de marca.</span>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </span>
+                <div>
+                  <strong>Piezas Creativas Digitales e Impresas</strong>
+                  <span>Flyers, volantes, carteles y material publicitario con composición simétrica y armoniosa.</span>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <div>
+                  <strong>Diseño y Desarrollo Web</strong>
+                  <span>Landing pages y sitios web estratégicos con dominio, hosting, SEO básico y llamadas a la acción.</span>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </span>
+                <div>
+                  <strong>Fotografía y Producción Audiovisual</strong>
+                  <span>Sesiones fotográficas y videos publicitarios, inductivos y promocionales.</span>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <div>
+                  <strong>Atención Integral a Distancia</strong>
+                  <span>Comunicación directa vía WhatsApp Business, Messenger, correo electrónico y telefonía VoIP.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 2: Catálogo de Servicios Estelares -->
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Catálogo de Servicios Estelares</span>
+          <h2 id="servicios-title">Precios promocionales exclusivos y entrega de archivos editables.</h2>
+          <p class="lead">Contrata en línea de forma segura con hasta 3 meses sin intereses vía Mercado Pago o PayPal desde cualquier país.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1: Flyers -->
+          <article class="service-card" id="service-flyers">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>Diseño Gráfico de Flyers</h3>
+            <p class="service-card__desc">Flyers adaptados para medios digitales o impresos (volantes y carteles), integrando vectores, fotografía, colorimetría y estructura simétrica.</p>
+
+            <div class="service-card__pricing">
+              <span class="price-old">Precio normal: $480.00 MXN</span>
+              <div class="price-current">$360 <small>MXN</small></div>
+              <span class="price-note">Hasta 3 meses sin intereses</span>
+            </div>
+
+            <ul class="service-card__features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Propuesta inicial en máximo <strong>3 días</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ronda completa de ajustes incluida</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Entrega en <strong>PNG, JPG</strong> y editables <strong>PDF, PSD, AI</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Listo para redes sociales e imprenta</span>
+              </li>
+            </ul>
+
+            <div class="service-card__actions">
+              <a href="https://mpago.la/1hZGYGx" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-flyer-btn">
+                Contratar Flyer ($360 MXN)
+              </a>
+              <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20el%20servicio%20de%20Dise%C3%B1o%20Gr%C3%A1fico%20de%20Flyers." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
+                Asesoría por WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 2: Logotipos -->
+          <article class="service-card" id="service-logos">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3>Diseño Original de Logotipos</h3>
+            <p class="service-card__desc">Planeación estratégica y diseño original de logotipos, imagotipos, isologos o isotipos con retícula, Fibonacci, proporción áurea y edición isométrica.</p>
+
+            <div class="service-card__pricing">
+              <span class="price-old">Precio normal: $950.00 MXN</span>
+              <div class="price-current">$700 <small>MXN</small></div>
+              <span class="price-note">Hasta 3 meses sin intereses</span>
+            </div>
+
+            <ul class="service-card__features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Bocetaje y propuesta en <strong>4 días hábiles</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Ajustes a detalle hasta tu aprobación</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pack vectorial completo: <strong>PNG, JPG, PDF, PSD, AI y SVG</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Cuestionario estratégico personalizado</span>
+              </li>
+            </ul>
+
+            <div class="service-card__actions">
+              <a href="https://mpago.la/2KFCWQS" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-logo-btn">
+                Contratar Logotipo ($700 MXN)
+              </a>
+              <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20el%20servicio%20de%20Dise%C3%B1o%20Original%20de%20Logotipos." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
+                Asesoría por WhatsApp
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 3: Landing Page (Destacado) -->
+          <article class="service-card service-card--featured" id="service-web">
+            <span class="service-card__badge">Servicio Estelar</span>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Diseño de Página Web (Landing Page)</h3>
+            <p class="service-card__desc">Presencia efectiva en Internet con diseño estratégico, multimedia, formularios, SEO básico, integración con redes sociales y botones a WhatsApp.</p>
+
+            <div class="service-card__pricing">
+              <span class="price-old">Precio normal: $2,500.00 MXN</span>
+              <div class="price-current">$1,850 <small>MXN</small></div>
+              <span class="price-note">Incluye Dominio .com y Hosting por 1 año · Renovación anual: $650 MXN</span>
+            </div>
+
+            <ul class="service-card__features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Publicación inicial en máximo <strong>8 días hábiles</strong></span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>2 rondas de ajustes</strong> (hasta 3 propuestas)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Entrega de <strong>repositorio editable</strong> y titularidad del dominio</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Todos los recursos gráficos generados (.JPG, .PNG, .MP4)</span>
+              </li>
+            </ul>
+
+            <div class="service-card__actions">
+              <a href="https://mpago.la/1SLUq37" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--full" id="buy-web-btn">
+                Contratar Sitio Web ($1,850 MXN)
+              </a>
+              <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Me%20interesa%20contratar%20el%20Dise%C3%B1o%20de%20P%C3%A1gina%20Web%20(Landing%20Page)." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--full">
+                Asesoría por WhatsApp
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="guarantee-banner">
+          <div class="guarantee-banner__info">
+            <svg class="guarantee-banner__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <p><strong>Garantía de Compra Protegida:</strong> Tu pago permanece retenido hasta por 3 días en Mercado Pago o PayPal como garantía de reembolso íntegro en caso de disputa.</p>
+          </div>
+          <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Estoy%20fuera%20de%20M%C3%A9xico%20y%20me%20gustar%C3%ADa%20solicitar%20el%20enlace%20de%20PayPal." target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            ¿Fuera de México? Pagar con PayPal
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 3: Portafolio de Clientes (28 Logotipos) -->
+    <section class="section section--carbon" id="portafolio" aria-labelledby="portafolio-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Portafolio de Clientes</span>
+          <h2 id="portafolio-title">28 marcas construidas desde la retícula vectorial.</h2>
+          <p class="lead">Explora nuestra colección de logotipos, imagotipos e isotipos originales. Haz clic en cualquier emblema para inspeccionarlo en las dos aplicaciones oficiales del manual de identidad: <em>Ceniza sobre Obsidiana</em> y <em>Obsidiana sobre Ceniza</em>.</p>
+        </div>
+
+        <div class="portfolio-controls" role="tablist" aria-label="Filtrar portafolio por industria">
+          <button type="button" class="filter-btn is-active" data-filter="all">Todos (28)</button>
+          <button type="button" class="filter-btn" data-filter="industria">Industria &amp; Construcción (7)</button>
+          <button type="button" class="filter-btn" data-filter="gastronomia">Gastronomía &amp; Bebidas (6)</button>
+          <button type="button" class="filter-btn" data-filter="corporativo">Corporativo &amp; Servicios (6)</button>
+          <button type="button" class="filter-btn" data-filter="cultura">Música, Arte &amp; Eventos (7)</button>
+          <button type="button" class="filter-btn" data-filter="institucional">Institucional &amp; Social (2)</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Renderizado dinámico desde app.js con los 28 SVGs oficiales -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 4: Proceso de Trabajo -->
+    <section class="section" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Metodología Clara</span>
+          <h2 id="proceso-title">Proceso de trabajo en 5 fases.</h2>
+          <p class="lead">Orden, comunicación asertiva y tiempos definidos para que sepas exactamente en qué etapa se encuentra tu proyecto.</p>
+        </div>
+
+        <div class="process-tabs" role="tablist" aria-label="Seleccionar proceso por servicio">
+          <button type="button" class="filter-btn is-active" data-process="logotipos">Diseño de Logotipos</button>
+          <button type="button" class="filter-btn" data-process="web">Página Web (Landing Page)</button>
+          <button type="button" class="filter-btn" data-process="flyers">Diseño de Flyers</button>
+        </div>
+
+        <div class="process-grid" id="process-grid">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Contacto y Redes Sociales -->
+    <section class="section section--carbon" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Contacto y Canales Oficiales</span>
+          <h2 id="contacto-title">¿Listo para darle identidad y presencia digital a tu marca?</h2>
+          <p class="lead">Atendemos personalmente por WhatsApp Business, correo electrónico y redes sociales. Escríbenos y con gusto te asesoramos.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <div class="contact-info-list">
+              <div class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <strong>Teléfono y WhatsApp Business</strong>
+                  <a href="https://wa.me/525664213308" target="_blank" rel="noopener noreferrer">+52 5664213308</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div>
+                  <strong>Correo Electrónico</strong>
+                  <a href="mailto:me@kaelion.art">me@kaelion.art</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <strong>Ubicación del Estudio</strong>
+                  <span>Calle Puebla 19, Col. 20 de Noviembre, C.P. 38400, Valle de Santiago, Guanajuato, México.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-block">
+              <h3>Redes Sociales Oficiales</h3>
+              <div class="social-links">
+                <a href="https://www.facebook.com/kaeliondigitalart" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook de KAELION Digital Art">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  Facebook
+                </a>
+                <a href="https://instagram.com/kaelionart" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram de KAELION Digital Art">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  Instagram
+                </a>
+                <a href="https://x.com/kaleionart" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="X de KAELION Digital Art">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  X (Twitter)
+                </a>
+                <a href="https://youtube.com/@kaleionart" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="YouTube de KAELION Digital Art">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  YouTube
+                </a>
+                <a href="https://www.tiktok.com/@kaleionart" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok de KAELION Digital Art">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+                  TikTok
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Solicita tu Cotización o Asesoría</h3>
+            <p>Cuéntanos brevemente qué necesitas y envía tu mensaje directo a nuestro WhatsApp Business o correo oficial.</p>
+
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label">Tu Nombre o Empresa</label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="Ej. Sofía Martínez / Estudio Norte" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-service" class="form-label">Servicio de Interés</label>
+                  <select id="contact-service" class="form-control">
+                    <option value="Diseño de Página Web (Landing Page) - $1,850 MXN">Página Web / Landing Page ($1,850 MXN)</option>
+                    <option value="Diseño Original de Logotipo - $700 MXN">Logotipo Original ($700 MXN)</option>
+                    <option value="Diseño Gráfico de Flyer - $360 MXN">Flyer Digital o Impreso ($360 MXN)</option>
+                    <option value="Identidad Visual y Marketing Digital">Asesoría en Identidad y Marketing</option>
+                    <option value="Fotografía y Producción Audiovisual">Fotografía / Video Promocional</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Cuéntanos sobre tu proyecto</label>
+                <textarea id="contact-message" class="form-control" placeholder="Describe tu marca, giro, ideas o dudas que tengas..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary" id="send-whatsapp-btn">
+                  Enviar por WhatsApp
+                </button>
+                <button type="button" class="btn btn--secondary" id="send-email-btn">
+                  Enviar por Correo
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a href="#top" class="brand">
+          <img src="assets/brand/emblema.svg" alt="Emblema KAELION" class="brand__emblem" width="36" height="36" />
+          <span class="brand__text">
+            <span class="brand__name">KAELION</span>
+            <span class="brand__sub">Digital Art</span>
+          </span>
+        </a>
+
+        <ul class="nav__links">
+          <li><a href="#agencia" class="nav__link">Agencia</a></li>
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="#portafolio" class="nav__link">Portafolio</a></li>
+          <li><a href="#proceso" class="nav__link">Proceso</a></li>
+          <li><a href="#contacto" class="nav__link">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 KAELION Digital Art · Todos los derechos reservados.</span>
+        <span>Sitio oficial: <a href="https://kaelion.art" target="_blank" rel="noopener noreferrer">kaelion.art</a> · Valle de Santiago, Guanajuato, México.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante WhatsApp Business -->
+  <a href="https://wa.me/525664213308?text=%C2%A1Saludos!%20Buenas%20tardes,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20KAELION%20Digital%20Art." target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Contactar por WhatsApp Business">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3-1.297-4.953-4.328-5.109-4.531-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.266-.297.594-.375.797-.375.203 0 .391.016.563.016.188 0 .438-.078.672.5.25.594.844 2.063.922 2.219.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.375-.453.516-.156.156-.313.328-.141.641.188.313.813 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.563.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+    <span>WhatsApp Directo</span>
+  </a>
+
+  <!-- Lightbox Modal para Inspección de Logotipos -->
+  <div class="modal" id="logo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <h3 id="modal-title">Nombre del Cliente</h3>
+          <span class="logo-card__cat" id="modal-category">Categoría</span>
+        </div>
+        <button type="button" class="modal__close" id="modal-close" aria-label="Cerrar visor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__stage" id="modal-stage">
+        <img id="modal-img" src="" alt="" />
+      </div>
+
+      <div class="modal__footer">
+        <div class="surface-switch" aria-label="Cambiar aplicación de fondo">
+          <button type="button" class="is-active" data-surface="obsidiana">Ceniza / Obsidiana</button>
+          <button type="button" data-surface="ceniza">Obsidiana / Ceniza</button>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modal-cta">
+          Quiero un logotipo similar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
