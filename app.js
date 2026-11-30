@@ -621,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
       publishResultsEl.innerHTML = '<div class="result-row"><span>Procesando envío simultáneo...</span></div>';
 
       let webhookDispatched = false;
+      let serverResults = null;
       if (cfg.webhookUrl) {
         try {
           const formData = new FormData();
@@ -633,6 +634,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const res = await fetch(cfg.webhookUrl, { method: 'POST', body: formData });
           webhookDispatched = res.ok;
+          const json = await res.json().catch(() => null);
+          if (json && json.results) serverResults = json.results;
         } catch {
           webhookDispatched = false;
         }
@@ -647,6 +650,18 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       const rowsHtml = targets.map((net) => {
+        if (serverResults && serverResults[net]) {
+          const r = serverResults[net];
+          return `
+            <div class="result-row">
+              <span>${networkNames[net] || net}</span>
+              <span class="status-pill ${r.ok ? 'status-pill--ok' : 'status-pill--pending'}">
+                ${r.ok ? `Publicado (ID: ${r.id || 'OK'})` : r.error}
+              </span>
+            </div>
+          `;
+        }
+
         const hasCreds =
           (net === 'facebook' && cfg.fbId && cfg.fbToken) ||
           (net === 'instagram' && cfg.igId && cfg.igToken) ||
